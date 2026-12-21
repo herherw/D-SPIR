@@ -76,7 +76,7 @@ class Dataset(TorchDataset):
             if embedding.shape[0] != sequence_length:
                 hint = (
                     " (BOS/EOS appear to be present; run "
-                    "deepspir-prepare-esmc-features with the appropriate config)"
+                    "d-spir-prepare-esmc-features with the appropriate config)"
                     if embedding.shape[0] == sequence_length + 2 else ""
                 )
                 raise ValueError(

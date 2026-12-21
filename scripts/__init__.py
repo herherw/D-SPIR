@@ -1,4 +1,4 @@
-"""DeepSPIR: sequence-based prediction of S-RNase-SLF recognition specificity."""
+"""D-SPIR: sequence-based prediction of S-RNase-SLF recognition specificity."""
 
 __version__ = "1.0.0"
 

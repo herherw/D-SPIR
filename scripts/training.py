@@ -1,4 +1,4 @@
-"""Reusable model-training and evaluation operations for DeepSPIR."""
+"""Reusable model-training and evaluation operations for D-SPIR."""
 import random
 
 import numpy as np

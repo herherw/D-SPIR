@@ -1,4 +1,4 @@
-"""Shared feature-processing operations for DeepSPIR."""
+"""Shared feature-processing operations for D-SPIR."""
 
 from collections import Counter
 
@@ -14,7 +14,7 @@ ESMC_EMBEDDING_DIM = 1152
 
 
 def normalize_protein_sequence(sequence):
-    """Normalize a protein sequence used by DeepSPIR features."""
+    """Normalize a protein sequence used by D-SPIR features."""
     normalized = "".join(str(sequence).split()).upper()
     if len(normalized) < 6:
         raise ValueError(

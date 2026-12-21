@@ -89,7 +89,7 @@ def load_model_class(model_path, model_source=None):
     if source_path is None:
         from .model import Model
         return Model, Path(__file__).resolve().with_name("model.py")
-    spec = importlib.util.spec_from_file_location("deepspir_checkpoint_model", source_path)
+    spec = importlib.util.spec_from_file_location("d_spir_checkpoint_model", source_path)
     if spec is None or spec.loader is None:
         raise ImportError(f"Unable to load model source: {source_path}")
     module = importlib.util.module_from_spec(spec)

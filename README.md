@@ -47,7 +47,7 @@ python -m scripts.case \
 2. To prepare residue-aligned ESM-C and CKSAAP-ESMC caches, place the raw ESM-C embedding dictionaries at the paths specified by the configuration and run
 
 ```bash
-deepspir-prepare-esmc-features --config configs/benchmark.yml
+d-spir-prepare-esmc-features --config configs/benchmark.yml
 ```
 
    Use `--audit-only` to validate inputs without writing files or `--overwrite` to replace existing caches. This command processes raw ESM-C embeddings; it does not generate them with ESM-C.
@@ -55,20 +55,20 @@ deepspir-prepare-esmc-features --config configs/benchmark.yml
 3. To train D-SPIR on the released curated pairs, first verify the pair labels and saved five-fold assignments.
 
 ```bash
-deepspir-train --config configs/benchmark.yml --validate-only
+d-spir-train --config configs/benchmark.yml --validate-only
 ```
 
    This validation checks the pair table and fold assignments without starting model training. It does not load every feature cache. Start the fixed five-fold benchmark with
 
 ```bash
-deepspir-train --config configs/benchmark.yml
+d-spir-train --config configs/benchmark.yml
 ```
 
    D-SPIR trains one model for each saved outer fold. It uses `cuda:0` when available and otherwise uses the CPU. Pass `--device` to override this choice.
 
 ## Predicting additional pairs
 
-`deepspir-predict` supports cached identifiers, supplied sequences, batch files and Cartesian products of two FASTA files. Run `deepspir-predict --help` for the available options.
+`d-spir-predict` supports cached identifiers, supplied sequences, batch files and Cartesian products of two FASTA files. Run `d-spir-predict --help` for the available options.
 
 ## Citation and license
 

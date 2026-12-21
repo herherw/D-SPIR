@@ -3,7 +3,7 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "deepspir"
+name = "D-SPIR"
 version = "1.0.0"
 description = "S-RNase/SLF recognition specificity prediction"
 readme = "README.md"
@@ -15,9 +15,9 @@ dynamic = ["dependencies"]
 esmc = ["esm>=3.1,<4"]
 
 [project.scripts]
-deepspir-train = "scripts.cli:train_main"
-deepspir-predict = "scripts.cli:predict_main"
-deepspir-prepare-esmc-features = "scripts.cli:prepare_esmc_features_main"
+d-spir-train = "scripts.cli:train_main"
+d-spir-predict = "scripts.cli:predict_main"
+d-spir-prepare-esmc-features = "scripts.cli:prepare_esmc_features_main"
 
 [tool.setuptools]
 packages = ["scripts"]

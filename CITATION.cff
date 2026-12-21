@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use DeepSPIR, please cite the associated article and this software release."
-title: "DeepSPIR: S-RNase/SLF recognition specificity prediction"
+message: "If you use D-SPIR, please cite the associated article and this software release."
+title: "D-SPIR: S-RNase/SLF recognition specificity prediction"
 type: software
 version: 1.0.0
 authors:
   - family-names: "Wu"
     given-names: "He"
 license: Apache-2.0
-repository-code: "https://github.com/herherw/DeepSPIR"
+repository-code: "https://github.com/herherw/D-SPIR"
 keywords:
   - S-RNase
   - SLF

@@ -1,4 +1,4 @@
-"""Gold-data ML baselines using exactly the DeepSPIR outer folds.
+"""Gold-data ML baselines using exactly the D-SPIR outer folds.
 
 This is an independent runner and does not modify the historical baseline code.
 It evaluates AAC+DPC, mean ESM-C, and their concatenation with LR, DT and
@@ -45,7 +45,7 @@ def cfg_get(cfg, *names, default=None):
 def read_sequences(path):
     """Read sequence CSVs with or without headers and in either column order.
 
-    Historical DeepSPIR exports are not fully consistent: some files are
+    Historical D-SPIR exports are not fully consistent: some files are
     ``protein,sequence``, some are ``sequence,protein``, and some have no
     header. Identify fields from their contents instead of relying on a fixed
     column position.
@@ -95,7 +95,7 @@ def read_sequences(path):
 
 def read_pairs(path):
     path = Path(path)
-    # DeepSPIR's authoritative gold list is a headerless, whitespace-delimited
+    # D-SPIR's authoritative gold list is a headerless, whitespace-delimited
     # two-column file: "pair_id label". Keep support for the historical TSV.
     first = ""
     with path.open(encoding="utf-8") as handle:
@@ -285,7 +285,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="config_ml.json")
     parser.add_argument("--validate-only", action="store_true",
-                        help="Validate canonical pairs and the five DeepSPIR folds, then exit")
+                        help="Validate canonical pairs and the five D-SPIR folds, then exit")
     args = parser.parse_args()
     config_path = Path(args.config).resolve()
     cfg = json.loads(config_path.read_text(encoding="utf-8"))
