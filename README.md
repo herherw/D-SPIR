@@ -1,17 +1,17 @@
-# DeepSPIR
+# D-SPIR
 
-DeepSPIR predicts S-RNase–SLF recognition specificity from protein sequences and prioritizes candidate residues for experimental follow-up. This repository contains the software, curated pair identifiers, fixed five-fold splits and configuration files. Trained checkpoints, feature caches, numerical source data and molecular-simulation outputs are provided separately in the companion [Zenodo data archive](https://doi.org/10.5281/zenodo.24137354).
+D-SPIR predicts S-RNase–SLF recognition specificity from protein sequences and prioritizes candidate residues for experimental follow-up. This repository contains the software, curated pair identifiers, fixed five-fold splits and configuration files. Trained checkpoints, feature caches, numerical source data and molecular-simulation outputs are provided separately in the companion [Zenodo data archive](https://doi.org/10.5281/zenodo.24137354).
 
 ## Installation
 
-Clone the [DeepSPIR GitHub repository](https://github.com/herherw/DeepSPIR) and enter its root directory.
+Clone the [D-SPIR GitHub repository](https://github.com/herherw/D-SPIR) and enter its root directory.
 
 ```bash
-git clone https://github.com/herherw/DeepSPIR.git
-cd DeepSPIR
+git clone https://github.com/herherw/D-SPIR.git
+cd D-SPIR
 ```
 
-Use Python 3.12 to match the reported environment, then install DeepSPIR and its required dependencies.
+Use Python 3.12 to match the reported environment, then install D-SPIR and its required dependencies.
 
 ```bash
 python --version
@@ -24,7 +24,7 @@ Install the optional ESM-C dependency only when predicting previously unseen seq
 python -m pip install ".[esmc]"
 ```
 
-## Running DeepSPIR
+## Running D-SPIR
 
 1. To run the released `PhS3_PhS9-SLF1` example, download `inputs_and_features.tar.gz` and `checkpoints_case.tar.gz` from the companion [Zenodo data archive](https://doi.org/10.5281/zenodo.24137354). Place both archives in the repository root and extract them.
 
@@ -36,7 +36,7 @@ tar -xzf checkpoints_case.tar.gz
    Keep the paths stored in the archives. After extraction, `data/examples/protein1.fasta`, `data/examples/protein2.fasta`, `artifacts/features/` and `artifacts/checkpoints/case/` should exist. Run the example from the repository root.
 
 ```bash
-python -m deepspir.case \
+python -m scripts.case \
   --config configs/case.yml \
   --checkpoint artifacts/checkpoints/case/fold_1_epoch_45_model.pkl \
   --output prediction_results/example
@@ -52,7 +52,7 @@ deepspir-prepare-esmc-features --config configs/benchmark.yml
 
    Use `--audit-only` to validate inputs without writing files or `--overwrite` to replace existing caches. This command processes raw ESM-C embeddings; it does not generate them with ESM-C.
 
-3. To train DeepSPIR on the released curated pairs, first verify the pair labels and saved five-fold assignments.
+3. To train D-SPIR on the released curated pairs, first verify the pair labels and saved five-fold assignments.
 
 ```bash
 deepspir-train --config configs/benchmark.yml --validate-only
@@ -64,7 +64,7 @@ deepspir-train --config configs/benchmark.yml --validate-only
 deepspir-train --config configs/benchmark.yml
 ```
 
-   DeepSPIR trains one model for each saved outer fold. It uses `cuda:0` when available and otherwise uses the CPU. Pass `--device` to override this choice.
+   D-SPIR trains one model for each saved outer fold. It uses `cuda:0` when available and otherwise uses the CPU. Pass `--device` to override this choice.
 
 ## Predicting additional pairs
 

@@ -15,12 +15,12 @@ dynamic = ["dependencies"]
 esmc = ["esm>=3.1,<4"]
 
 [project.scripts]
-deepspir-train = "deepspir.cli:train_main"
-deepspir-predict = "deepspir.cli:predict_main"
-deepspir-prepare-esmc-features = "deepspir.cli:prepare_esmc_features_main"
+deepspir-train = "scripts.cli:train_main"
+deepspir-predict = "scripts.cli:predict_main"
+deepspir-prepare-esmc-features = "scripts.cli:prepare_esmc_features_main"
 
 [tool.setuptools]
-packages = ["deepspir"]
+packages = ["scripts"]
 
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements.txt"]}
